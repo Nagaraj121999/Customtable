@@ -1,0 +1,156 @@
+<!-- ========================================================= -->
+<!-- Custom Review Section Fragment                            -->
+<!-- This fragment displays customer reviews with tab filters  -->
+<!-- ========================================================= -->
+
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:macros="sap.fe.macros">
+
+    <!-- VBox container for layout -->
+    <!-- core:require loads the fragment handler (JS controller) -->
+    <VBox id= 'zvbox' core:require="{ handler: 'customtable/customtable/ext/fragment/Customtab1'}">
+
+        <!-- ========================================================= -->
+        <!-- IconTabBar                                                -->
+        <!-- Used for filtering reviews based on rating classification -->
+        <!-- ========================================================= -->
+        <IconTabBar
+            id="idIconTabBar"
+            select="handler.onPress"
+            class="sapUiResponsiveContentPadding">
+
+            <!-- Tab definitions -->
+            <items>
+
+                <!-- Tab 1 : Show all reviews -->
+                <IconTabFilter
+                    id="ztest"
+                    text="All Reviews"
+                    key="All"
+                    showAll="true" />
+
+                <!-- Tab 2 : Excellent reviews -->
+                <!-- Thumb-up icon with positive color -->
+                <IconTabFilter
+                    id="zte1st"
+                    text="Excellent"
+                    key="EXCELLENT"
+                    icon="sap-icon://thumb-up"
+                    iconColor="Positive" />
+
+                <!-- Tab 3 : Poor reviews -->
+                <!-- Thumb-down icon with negative color -->
+                <IconTabFilter
+                    id="z1est"
+                    text="Poor"
+                    key="POOR"
+                    icon="sap-icon://thumb-down"
+                    iconColor="Negative" />
+
+                <!-- Tab 4 : Ok reviews -->
+                <IconTabFilter
+                    id="ztes1t"
+                    text="Ok"
+                    key="OK"
+                    icon="sap-icon://status-inactive" />
+
+            </items>
+
+
+            <!-- ========================================================= -->
+            <!-- Content Area of IconTabBar                               -->
+            <!-- Displays the review table                                -->
+            <!-- ========================================================= -->
+            <content>
+
+                <!-- Table showing customer reviews -->
+                <!-- Items are bound to association '_review' -->
+                <Table
+                    id="productsTable"
+                    headerText="Customer Review"
+                    inset="false"
+                    showSeparators="Inner"
+                    items="{
+                        path: '_review'
+                    }">
+
+                    <!-- ======================= -->
+                    <!-- Table Columns           -->
+                    <!-- ======================= -->
+                    <columns>
+
+                        <!-- Column : Customer comment -->
+                        <Column id="zcl">
+                            <Text id="zt" text="Comments" />
+                        </Column>
+
+                        <!-- Column : Product Code -->
+                        <Column id="zcl1">
+                            <Text id="zt1" text="Product Code" />
+                        </Column>
+
+                        <!-- Column : Product Name -->
+                        <Column id="zcl2">
+                            <Text id="zt2" text="Product Name" />
+                        </Column>
+
+                        <!-- Column : Rating -->
+                        <Column id="zcl3">
+                            <Text id="zt3" text="Rating" />
+                        </Column>
+
+                    </columns>
+
+
+                    <!-- ======================= -->
+                    <!-- Table Row Template      -->
+                    <!-- Each entry represents   -->
+                    <!-- one customer review     -->
+                    <!-- ======================= -->
+                    <items>
+
+                        <ColumnListItem id="kl">
+                            <cells>
+
+                                <!-- Expandable text for long comments -->
+                                <ExpandableText
+                                    id="erf"
+                                    text="{Comments}"
+                                    overflowMode="InPlace"
+                                    class="sapUiTinyMarginBottom sapUiTinyMarginTop" />
+
+                                <!-- Product Code -->
+                                <Text
+                                    id="zt12"
+                                    text="{product_code}" />
+
+                                <!-- Product Name -->
+                                <Text
+                                    id="zta2"
+                                    text="{product_name}" />
+
+                                <!-- Rating Indicator -->
+                                <!-- Displays star rating -->
+                                <RatingIndicator
+                                    id="RI_default"
+                                    maxValue="5"
+                                    value="{Stars}"
+                                    class="sapUiSmallMarginBottom" />
+
+                            </cells>
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </content>
+
+        </IconTabBar>
+
+    </VBox>
+
+</core:FragmentDefinition>
